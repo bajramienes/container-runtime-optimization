@@ -1,0 +1,82 @@
+seeds:
+- 5
+- 25
+- 55
+- 125
+- 250
+horizon: 8
+cpu_per_worker: 0.5
+memory_per_worker: 256m
+concurrency: 16
+phases:
+  early:
+    train: 50
+    test: 75
+    requests: 8
+    burst: 3
+    mix:
+    - 0.4
+    - 0.3
+    - 0.3
+    concurrency: 4
+    sizes:
+    - 0.6
+    - 0.3
+    - 0.1
+  mid:
+    train: 100
+    test: 125
+    requests: 12
+    burst: 5
+    mix:
+    - 0.35
+    - 0.35
+    - 0.3
+    concurrency: 8
+    sizes:
+    - 0.3
+    - 0.4
+    - 0.3
+  final:
+    train: 150
+    test: 200
+    requests: 20
+    burst: 7
+    mix:
+    - 0.3
+    - 0.4
+    - 0.3
+    concurrency: 16
+    sizes:
+    - 0.2
+    - 0.3
+    - 0.5
+agents:
+  hydra:
+    learning_rate: 0.0003
+    gamma: 0.99
+    entropy_coeff: 0.01
+    batch_size: 32
+  costar:
+    learning_rate: 5.0e-05
+    gamma: 0.99
+    entropy_coeff: 0.02
+    batch_size: 32
+  tdmpc2:
+    learning_rate: 0.0001
+    gamma: 0.995
+    entropy_coeff: 0.005
+    batch_size: 32
+  dreamerv3:
+    learning_rate: 0.0001
+    gamma: 0.997
+    entropy_coeff: 0.01
+    batch_size: 32
+weights:
+- 0.35
+- 0.2
+- 0.2
+- 0.2
+- 0.05
+latency_ref_ms: 1000
+queue_ref_ms: 500
